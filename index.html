@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +7,20 @@
     <meta name="description" content="Independent Avast help for issues like outages, errors, performance problems, and antivirus troubleshooting. Call +1 (510)-370-1986 for live support." />
     <meta name="keywords" content="Avast support, Avast help, Avast not working, Avast outage, Avast antivirus problems, Avast errors, independent Avast helpdesk, +1 (510)-370-1986" />
     <title>Avast Support Assistance – Call +1 (510)-370-1986 | Independent Help</title>
+    
     <!-- Babel for browser-side transpilation -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Mock process.env for the browser -->
+    <script>
+      window.process = {
+        env: {
+          // This allows the app to find the API_KEY if injected via Netlify
+          API_KEY: "" 
+        }
+      };
+    </script>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -34,13 +47,24 @@
     "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
     "uuid": "https://esm.sh/uuid@^13.0.0",
     "react-router-dom": "https://esm.sh/react-router-dom@^7.10.1",
-    "react-icons/": "https://esm.sh/react-icons@^5.5.0/"
+    "react-icons/": "https://esm.sh/react-icons@^5.5.0/",
+    "react-icons/fa": "https://esm.sh/react-icons@^5.5.0/fa"
   }
 }
 </script>
 </head>
 <body class="bg-gray-100 text-gray-800">
     <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
+    <!-- 
+      We use type="text/babel" to tell Babel to transpile this.
+      data-type="module" ensures it's treated as an ES module.
+      data-presets includes typescript so it understands .tsx files.
+    -->
+    <script 
+      type="text/babel" 
+      data-type="module" 
+      data-presets="react,typescript" 
+      src="/index.tsx"
+    ></script>
 </body>
 </html>

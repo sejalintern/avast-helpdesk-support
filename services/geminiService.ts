@@ -4,11 +4,14 @@ import { GeminiGenerateContentRequest, GeminiGenerateContentResponse } from '../
 
 // The API key is assumed to be pre-configured and available from the environment.
 const getGeminiClient = () => {
-  if (!process.env.API_KEY) {
+  // Use a fallback to check global window.process if the standard import fails
+  const apiKey = process.env.API_KEY || (window as any).process?.env?.API_KEY;
+  
+  if (!apiKey) {
     console.warn("API_KEY is not set. Gemini API calls will not work.");
     return null;
   }
-  return new GoogleGenAI({ apiKey: process.env.API_KEY });
+  return new GoogleGenAI({ apiKey });
 };
 
 export const generateContent = async (
@@ -24,12 +27,10 @@ export const generateContent = async (
     return { text: response.text };
   } catch (error) {
     console.error("Error generating content with Gemini API:", error);
-    // Implement more robust error handling if needed, e.g., retry logic
     return null;
   }
 };
 
-// Example usage of streaming, though not actively used in current app features
 export const generateContentStream = async (
   request: GeminiGenerateContentRequest
 ): Promise<AsyncIterable<GeminiGenerateContentResponse> | null> => {
@@ -51,4 +52,3 @@ export const generateContentStream = async (
     return null;
   }
 };
-
